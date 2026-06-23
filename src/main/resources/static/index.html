@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Call From Anywhere</title>
+    <style>
+        :root { color-scheme: light dark; }
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            max-width: 480px;
+            margin: 60px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+        h1 { margin-bottom: 4px; }
+        p.tag { color: gray; margin-top: 0; }
+        input {
+            font-size: 18px;
+            padding: 10px 14px;
+            width: 60%;
+            border-radius: 8px;
+            border: 1px solid #888;
+        }
+        button {
+            font-size: 18px;
+            padding: 10px 20px;
+            margin: 8px 4px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+        }
+        #joinBtn { background: #2563eb; color: white; }
+        #hangBtn { background: #dc2626; color: white; }
+        button:disabled { opacity: 0.4; cursor: not-allowed; }
+        #status {
+            margin-top: 24px;
+            font-size: 16px;
+            min-height: 24px;
+        }
+        .dot {
+            display: inline-block;
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: gray;
+            margin-right: 6px;
+        }
+        .dot.connected { background: #16a34a; }
+        .dot.connecting { background: #f59e0b; }
+    </style>
+</head>
+<body>
+    <h1>📞 Call From Anywhere</h1>
+    <p class="tag">Peer-to-peer voice calling &middot; Spring Boot + WebRTC</p>
+
+    <div>
+        <input id="room" placeholder="Enter a room code" autocomplete="off"/>
+    </div>
+    <div>
+        <button id="joinBtn">Join &amp; Call</button>
+        <button id="hangBtn" disabled>Hang Up</button>
+    </div>
+
+    <div id="status"><span class="dot"></span>Not connected</div>
+
+    <!-- Remote friend's audio plays here -->
+    <audio id="remoteAudio" autoplay></audio>
+
+    <script src="call.js"></script>
+</body>
+</html>
